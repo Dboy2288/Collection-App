@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/14086/Downloads/collection-entry_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection Entry</title>
+<link href="./Collection Entry_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #e2e0d8;
+    --border-strong: #c8c5bb;
+    --text: #1a1917;
+    --text-muted: #706e67;
+    --text-hint: #a09e97;
+    --green: #0f6e56;
+    --green-bg: #e8f5f0;
+    --blue: #185fa5;
+    --blue-bg: #e6f1fb;
+    --amber: #854f0b;
+    --amber-bg: #faeeda;
+    --accent: #1a1917;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .app-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .app-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .app-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .print-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity .15s;
+    white-space: nowrap;
+  }
+  .print-btn:hover { opacity: .85; }
+  .print-btn svg { flex-shrink: 0; }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-muted);
+    margin-bottom: 1.1rem;
+  }
+
+  /* Form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  input[type=text],
+  input[type=date],
+  input[type=number] {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    -moz-appearance: textfield;
+  }
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input:focus {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px rgba(26,25,23,.07);
+    background: #fff;
+  }
+  input::placeholder { color: var(--text-hint); }
+
+  /* Metrics */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .metric {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .metric-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .metric-value.green { color: var(--green); }
+  .metric-value.blue  { color: var(--blue); }
+  .metric-value.amber { color: var(--amber); }
+
+  /* Breakdown table */
+  .breakdown {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    gap: 1rem;
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+
+  .breakdown-row.subtotal {
+    background: #fafaf8;
+  }
+  .breakdown-row.total {
+    background: var(--text);
+    border-bottom: none;
+  }
+  .breakdown-row.total .breakdown-label { color: rgba(255,255,255,.6); }
+  .breakdown-row.total .breakdown-value { color: #fff; }
+
+  .breakdown-label { color: var(--text-muted); }
+  .breakdown-value {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    color: var(--text);
+    text-align: right;
+  }
+  .breakdown-value.green { color: var(--green); }
+  .breakdown-value.blue  { color: var(--blue); }
+  .breakdown-value.amber { color: var(--amber); }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .badge.green { background: var(--green-bg); color: var(--green); }
+  .badge.blue  { background: var(--blue-bg);  color: var(--blue); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber); }
+
+  .section-divider {
+    background: #f0efeb;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-hint);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 12px;
+    color: var(--text-hint);
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card { border: 1px solid #ddd; box-shadow: none; page-break-inside: avoid; }
+    .print-btn { display: none; }
+    input {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 0 !important;
+    }
+    .metric { border: 1px solid #ddd; background: #f9f9f9; }
+    .breakdown-row.total { background: #1a1917 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .footer { display: none; }
+  }
+
+  @media (max-width: 500px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .app-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="app-header">
+    <div>
+      <div class="app-title">Collection Entry</div>
+      <div class="app-sub">Enter collection details to calculate and print a receipt</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="1" width="10" height="7" rx="1"></rect>
+        <rect x="1" y="8" width="14" height="6" rx="1"></rect>
+        <rect x="4" y="11" width="8" height="4" rx="0.5" fill="currentColor" stroke="none"></rect>
+      </svg>
+      Print receipt
+    </button>
+  </div>
+
+  <!-- Location & Period -->
+  <div class="card">
+    <div class="card-title">Location &amp; Period</div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label for="location">Location name</label>
+        <input type="text" id="location" placeholder="e.g. Main Street" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label for="startdate">Start date</label>
+        <input type="date" id="startdate" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label for="enddate">End date</label>
+        <input type="date" id="enddate" oninput="calc()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Cash -->
+  <div class="card">
+    <div class="card-title">Cash</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="cashin">Cash in ($)</label>
+        <input type="number" id="cashin" min="0" step="0.01" placeholder="0.00" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label for="cashout">Cash out ($)</label>
+        <input type="number" id="cashout" min="0" step="0.01" placeholder="0.00" oninput="calc()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary metrics -->
+  <div class="card">
+    <div class="card-title">Summary</div>
+    <div class="metrics-grid">
+      <div class="metric">
+        <div class="metric-label">Net collection</div>
+        <div class="metric-value" id="r-net">$0.00</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">20% software fee</div>
+        <div class="metric-value amber" id="r-soft">$0.00</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Remaining</div>
+        <div class="metric-value" id="r-rem">$0.00</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Location (50%)</div>
+        <div class="metric-value green" id="r-loc">$0.00</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Company (50%)</div>
+        <div class="metric-value blue" id="r-cmp">$0.00</div>
+      </div>
+    </div>
+
+    <!-- Detailed breakdown -->
+    <div class="breakdown">
+      <div class="section-divider">Details</div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Location</span>
+        <span class="breakdown-value" id="b-loc">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Start date</span>
+        <span class="breakdown-value" id="b-start">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">End date</span>
+        <span class="breakdown-value" id="b-end">April 21, 2026</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Period</span>
+        <span class="breakdown-value" id="b-days">—</span>
+      </div>
+      <div class="section-divider">Cash flow</div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Cash in</span>
+        <span class="breakdown-value" id="b-in">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Cash out</span>
+        <span class="breakdown-value" id="b-out">—</span>
+      </div>
+      <div class="breakdown-row subtotal">
+        <span class="breakdown-label">Net collection</span>
+        <span class="breakdown-value" id="b-net">$0.00</span>
+      </div>
+      <div class="section-divider">Splits</div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">
+          20% software fee
+          <span class="badge amber" style="margin-left:6px">fee</span>
+        </span>
+        <span class="breakdown-value amber" id="b-soft">$0.00</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Remaining after fee</span>
+        <span class="breakdown-value" id="b-rem">$0.00</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">
+          Location share
+          <span class="badge green" style="margin-left:6px">50%</span>
+        </span>
+        <span class="breakdown-value green" id="b-loc2">$0.00</span>
+      </div>
+      <div class="breakdown-row total">
+        <span class="breakdown-label">
+          Company share
+          <span style="display:inline-block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);margin-left:6px">50%</span>
+        </span>
+        <span class="breakdown-value" id="b-cmp">$0.00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Collection Entry — generated <span id="generated-date">April 20, 2026</span></div>
+</div>
+
+<script>
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function fmtDate(str) {
+    if (!str) return '—';
+    var d = new Date(str + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function calc() {
+    var loc      = document.getElementById('location').value || '—';
+    var startStr = document.getElementById('startdate').value;
+    var endStr   = document.getElementById('enddate').value;
+    var inVal    = parseFloat(document.getElementById('cashin').value)  || 0;
+    var outVal   = parseFloat(document.getElementById('cashout').value) || 0;
+
+    var net      = Math.max(inVal - outVal, 0);
+    var soft     = net * 0.20;
+    var rem      = net - soft;
+    var locShare = rem * 0.50;
+    var cmpShare = rem * 0.50;
+
+    var daysStr = '—';
+    if (startStr && endStr) {
+      var s    = new Date(startStr + 'T00:00:00');
+      var e    = new Date(endStr   + 'T00:00:00');
+      var diff = Math.round((e - s) / (1000 * 60 * 60 * 24));
+      daysStr  = diff >= 0 ? diff + ' day' + (diff !== 1 ? 's' : '') : 'Invalid range';
+    }
+
+    document.getElementById('r-net').textContent  = fmt(net);
+    document.getElementById('r-soft').textContent = fmt(soft);
+    document.getElementById('r-rem').textContent  = fmt(rem);
+    document.getElementById('r-loc').textContent  = fmt(locShare);
+    document.getElementById('r-cmp').textContent  = fmt(cmpShare);
+
+    document.getElementById('b-loc').textContent   = loc;
+    document.getElementById('b-start').textContent = fmtDate(startStr);
+    document.getElementById('b-end').textContent   = fmtDate(endStr);
+    document.getElementById('b-days').textContent  = daysStr;
+    document.getElementById('b-in').textContent    = inVal  ? fmt(inVal)  : '—';
+    document.getElementById('b-out').textContent   = outVal ? fmt(outVal) : '—';
+    document.getElementById('b-net').textContent   = fmt(net);
+    document.getElementById('b-soft').textContent  = fmt(soft);
+    document.getElementById('b-rem').textContent   = fmt(rem);
+    document.getElementById('b-loc2').textContent  = fmt(locShare);
+    document.getElementById('b-cmp').textContent   = fmt(cmpShare);
+  }
+
+  var today = new Date().toISOString().split('T')[0];
+  document.getElementById('enddate').value = today;
+  document.getElementById('generated-date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  calc();
+</script>
+
+
+</body></html>
